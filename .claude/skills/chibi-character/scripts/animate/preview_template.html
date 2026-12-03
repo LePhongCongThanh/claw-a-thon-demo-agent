@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chibi chuyển động</title>
+<style>
+:root{--bg:#f4f1ea;--card:#fffdf8;--fg:#2b2b2b;--muted:#7a746a;--line:#e4ddd0;--chip:#efe9dd}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1d1b18;--card:#2a2723;--fg:#f1ece3;--muted:#a59e92;--line:#3b3731;--chip:#35312b}}
+:root[data-theme=dark]{--bg:#1d1b18;--card:#2a2723;--fg:#f1ece3;--muted:#a59e92;--line:#3b3731;--chip:#35312b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;padding:24px 16px 48px}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 20px;max-width:760px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;max-width:1240px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.card h2{font-size:15px;margin:2px 4px 8px}
+.stage{background:#fbf7ef;border-radius:12px;display:flex;justify-content:center}
+.stage svg{width:100%;max-width:240px;height:auto;display:block}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+button{border:0;border-radius:9px;padding:6px 10px;font:600 13px system-ui,sans-serif;background:var(--chip);color:var(--fg);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+button i{width:10px;height:10px;border-radius:3px;display:inline-block}
+button.on{outline:2px solid var(--fg)}
+.meta{color:var(--muted);font-size:12px;margin:8px 4px 0;min-height:17px}
+.strip{display:flex;gap:10px;flex-wrap:wrap}
+.strip figure{margin:0;background:#fbf7ef;border-radius:10px;padding:6px;text-align:center;font:600 12px system-ui;color:#2b2b2b}
+.strip svg{width:180px;height:auto;display:block}
+</style>
+</head>
+<body>
+<h1>Chibi · xem trước chuyển động</h1>
+<p class="sub">Cùng dữ liệu khung khoá với plugin Adobe Animate. Bấm nút để phát (24 khung/giây, lặp). Màu đỏ, vàng, xanh dương, tím, xanh lá là 5 động tác chung; nút vàng đất là động tác riêng.</p>
+<div id="root"></div>
+<script>
+const DATA = /*DATA*/null;
+const RIGS = /*RIGS*/null;
+const FPS = 24;
+
+function poseAt(M, part, f) {
+  const ks = M.keys;
+  let i = 0;
+  while (i + 1 < ks.length && ks[i + 1].f <= f) i++;
+  const a = ks[i].t[part];
+  if (!M.tween || i + 1 >= ks.length) return a;
+  const b = ks[i + 1].t[part];
+  const u = (f - ks[i].f) / (ks[i + 1].f - ks[i].f);
+  return a.map((v, j) => v + (b[j] - v) * u);
+}
+function matrix(t, pv) {
+  const rad = t[2] * Math.PI / 180, co = Math.cos(rad), si = Math.sin(rad);
+  const a = co * t[3], b = si * t[3], c = -si * t[4], d = co * t[4];
+  const tx = pv[0] + t[0] - (a * pv[0] + c * pv[1]);
+  const ty = pv[1] + t[1] - (b * pv[0] + d * pv[1]);
+  return `matrix(${a} ${b} ${c} ${d} ${tx} ${ty})`;
+}
+function makeSvg(key) {
+  const NS = "http://www.w3.org/2000/svg";
+  const s = document.createElementNS(NS, "svg");
+  s.setAttribute("viewBox", "-20 -20 260 320");
+  s.innerHTML = RIGS[key];
+  return s;
+}
+function render(svg, key, M, f) {
+  const C = DATA.characters[key];
+  for (const p of C.parts) {
+    const g = svg.querySelector(`[id="${key}--${p.name}"]`);
+    if (!M || !M.parts.includes(p.name)) { g.removeAttribute("transform"); g.removeAttribute("opacity"); continue; }
+    const t = poseAt(M, p.name, f);
+    g.setAttribute("transform", matrix(t, p.pivot));
+    g.setAttribute("opacity", t[5] / 100);
+  }
+}
+
+const params = new URLSearchParams(location.search);
+const root = document.getElementById("root");
+
+if (params.get("strip")) {
+  // ?strip=08-edison:bat-den  -> từng khung khoá cạnh nhau
+  const [key, mid] = params.get("strip").split(":");
+  const M = DATA.characters[key].motions[mid];
+  const wrap = document.createElement("div"); wrap.className = "strip";
+  const frames = M.keys.map(k => k.f);
+  if (M.tween) for (let i = 0; i + 1 < M.keys.length; i++) frames.push(Math.round((M.keys[i].f + M.keys[i + 1].f) / 2));
+  frames.sort((a, b) => a - b);
+  for (const f of [...new Set(frames)]) {
+    const fig = document.createElement("figure");
+    const s = makeSvg(key); render(s, key, M, f);
+    fig.append(s, `khung ${f}${M.keys.some(k => k.f === f) ? " · khoá" : ""}`);
+    wrap.append(fig);
+  }
+  root.innerHTML = `<h2 style="font-size:16px">${DATA.characters[key].name} · ${M.label}</h2>`;
+  root.append(wrap);
+} else {
+  const grid = document.createElement("div"); grid.className = "grid"; root.append(grid);
+  for (const key of Object.keys(DATA.characters)) {
+    const C = DATA.characters[key];
+    const card = document.createElement("div"); card.className = "card";
+    card.innerHTML = `<h2>${C.name}</h2><div class="stage"></div><div class="btns"></div><div class="meta"></div>`;
+    const svg = makeSvg(key); card.querySelector(".stage").append(svg);
+    const btns = card.querySelector(".btns"), meta = card.querySelector(".meta");
+    let timer = null;
+    const ids = DATA.generic.map(g => g.id).concat(C.specific);
+    for (const id of ids) {
+      const M = C.motions[id];
+      const b = document.createElement("button");
+      b.innerHTML = `<i style="background:${M.color}"></i>${M.label}`;
+      b.onclick = () => {
+        clearInterval(timer);
+        btns.querySelectorAll("button").forEach(x => x.classList.remove("on"));
+        if (b.dataset.playing) { delete b.dataset.playing; render(svg, key, null, 0); meta.textContent = ""; return; }
+        btns.querySelectorAll("button").forEach(x => delete x.dataset.playing);
+        b.dataset.playing = 1; b.classList.add("on");
+        const loopLen = M.tween ? M.length - 1 : M.length;
+        meta.textContent = `${M.keys.map(k => k.f).join("·")} · ${M.tween ? "tween" : "giữ"} · ${M.length} khung`;
+        let f = 0;
+        timer = setInterval(() => { render(svg, key, M, f); f = (f + 1) % loopLen; }, 1000 / FPS);
+      };
+      btns.append(b);
+    }
+    grid.append(card);
+  }
+}
+</script>
+</body>
+</html>

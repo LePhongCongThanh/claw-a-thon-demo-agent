@@ -1,6 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="220" height="300" viewBox="0 0 220 300"><style>.keep-stroke *{vector-effect:non-scaling-stroke}</style><rect x="157.0" y="50" width="6" height="218" rx="3.0" fill="#8a5a34" stroke="#2b2b2b" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="300" viewBox="0 0 220 300"><style>.keep-stroke *{vector-effect:non-scaling-stroke}</style><!--part:do-vat-->
+<rect x="157.0" y="50" width="6" height="218" rx="3.0" fill="#8a5a34" stroke="#2b2b2b" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/>
 <path d="M148 50 Q146 26 160 18 Q174 26 172 50 Q160 44 148 50 Z" fill="#c9ced4" stroke="#2b2b2b" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/>
-<ellipse cx="96" cy="268" rx="12" ry="5" fill="#2b2b2b"/><ellipse cx="124" cy="268" rx="12" ry="5" fill="#2b2b2b"/>
+<!--part:chan-trai--><ellipse cx="96" cy="268" rx="12" ry="5" fill="#2b2b2b"/><!--part:chan-phai--><ellipse cx="124" cy="268" rx="12" ry="5" fill="#2b2b2b"/>
+<!--part:than-->
 <path d="M68 140 Q62 236 70 260 Q74 266 84 266 H136 Q146 266 150 260 Q158 236 152 140 Q110 126 68 140 Z" fill="#3f7d6e" stroke="#2b2b2b" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" />
 <path d="M70 222 H150 L150 262 Q110 270 70 262 Z" fill="#2f5f54" stroke="#2b2b2b" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/>
 <rect x="68" y="214" width="84" height="9" fill="#7a3d1c" stroke="#2b2b2b" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5"/>
@@ -15,7 +17,9 @@
 <circle cx="85.5" cy="187.9" r="5" fill="#6b4226" stroke="#2b2b2b" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"/>
 <circle cx="79.2" cy="180.6" r="5" fill="#6b4226" stroke="#2b2b2b" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"/>
 <circle cx="74.4" cy="171.8" r="5" fill="#6b4226" stroke="#2b2b2b" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"/>
+<!--part:tay-->
 <circle cx="160" cy="192" r="7" fill="#fde6d4" stroke="#2b2b2b" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/>
+<!--part:dau-->
 <circle cx="110" cy="100" r="37" fill="#fde6d4" stroke="#2b2b2b" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="146.0" cy="100.0" r="11" fill="#a6472b" stroke="#2b2b2b" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5"/><circle cx="143.3" cy="86.2" r="11" fill="#a6472b" stroke="#2b2b2b" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5"/><circle cx="135.5" cy="74.5" r="11" fill="#a6472b" stroke="#2b2b2b" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5"/><circle cx="123.8" cy="66.7" r="11" fill="#a6472b" stroke="#2b2b2b" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5"/><circle cx="110.0" cy="64.0" r="11" fill="#a6472b" stroke="#2b2b2b" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5"/><circle cx="96.2" cy="66.7" r="11" fill="#a6472b" stroke="#2b2b2b" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5"/><circle cx="84.5" cy="74.5" r="11" fill="#a6472b" stroke="#2b2b2b" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5"/><circle cx="76.7" cy="86.2" r="11" fill="#a6472b" stroke="#2b2b2b" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5"/><circle cx="74.0" cy="100.0" r="11" fill="#a6472b" stroke="#2b2b2b" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5"/>
 <path d="M76 84 Q110 66 144 84 L144 92 Q110 78 76 92 Z" fill="#a6472b" stroke="none"/>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Chibi Character</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#2b2a28;color:#f1ece3;font:600 14px system-ui,-apple-system,sans-serif;padding:12px}
+.title{font:500 12px ui-monospace,Menlo,monospace;color:#a59e92;margin:0 0 10px}
+.sec{font:500 11px ui-monospace,Menlo,monospace;color:#a59e92;margin:14px 0 6px;text-transform:uppercase;letter-spacing:.04em}
+button.m{display:flex;align-items:center;gap:10px;width:100%;border:0;border-radius:8px;background:#363431;color:#f1ece3;
+  font:700 15px system-ui,sans-serif;padding:9px 10px;margin:0 0 6px;cursor:pointer;text-align:left}
+button.m:hover{background:#42403c}
+button.m i{width:16px;height:16px;border-radius:4px;flex:none}
+button.m small{margin-left:auto;font:500 11px ui-monospace,Menlo,monospace;color:#a59e92}
+.row{display:flex;gap:6px}
+select{flex:1;background:#363431;color:#f1ece3;border:1px solid #4a4743;border-radius:8px;padding:6px;font:600 13px system-ui}
+button.add{border:0;border-radius:8px;background:#6fb36f;color:#1d1b18;font:700 13px system-ui;padding:6px 12px;cursor:pointer}
+#who{color:#f0ad3c}
+#msg{font:500 11px ui-monospace,Menlo,monospace;color:#a59e92;margin-top:10px;min-height:14px}
+</style>
+<script src="ChibiCharacter/chibi_data.js"></script>
+</head>
+<body>
+<div class="title">plugin · Adobe Animate</div>
+<div id="generic"></div>
+<div class="sec">Động tác riêng · <span id="who">chọn một nhân vật</span></div>
+<div id="specific"></div>
+<div class="sec">Thêm nhân vật</div>
+<div class="row"><select id="sel"></select><button class="add" id="add">Thêm</button></div>
+<div id="msg"></div>
+<script>
+var cep = window.__adobe_cep__;
+function base() {
+  var p = cep ? decodeURI(cep.getSystemPath("extension")) : "";
+  if (p.indexOf("file://") === 0) p = p.substr(7);
+  return p + "/ChibiCharacter";
+}
+function jsfl(fn, arg, cb) {
+  var b = base();
+  var s = 'fl.runScript(FLfile.platformPathToURI(' + JSON.stringify(b + "/ChibiLib.jsfl") + '), ' +
+          JSON.stringify(fn) + ', ' + JSON.stringify(b) + ', ' + JSON.stringify(arg || "") + ')';
+  if (!cep) { document.getElementById("msg").textContent = "Chỉ chạy bên trong Adobe Animate"; return; }
+  cep.evalScript(s, cb || function () {});
+}
+function btn(label, color, frames, onclick) {
+  var b = document.createElement("button");
+  b.className = "m";
+  b.innerHTML = '<i style="background:' + color + '"></i>' + label + (frames ? '<small>' + frames + '</small>' : '');
+  b.onclick = onclick;
+  return b;
+}
+var D = CHIBI_DATA, anyKey = Object.keys(D.characters)[0];
+var G = document.getElementById("generic");
+D.generic.forEach(function (g) {
+  var M = D.characters[anyKey].motions[g.id];
+  var frames = M.tween ? "chu kỳ " + (M.length - 1) : M.keys.map(function (k) { return k.f; }).join("·");
+  G.appendChild(btn(g.label, g.color, frames, function () {
+    document.getElementById("msg").textContent = g.label + "…";
+    jsfl("chibiApply", g.id, function () { document.getElementById("msg").textContent = "Đã chèn: " + g.label; });
+  }));
+});
+var sel = document.getElementById("sel");
+Object.keys(D.characters).forEach(function (k) {
+  var o = document.createElement("option"); o.value = k; o.textContent = D.characters[k].name; sel.appendChild(o);
+});
+document.getElementById("add").onclick = function () { jsfl("chibiAddCharacter", sel.value); };
+
+var lastKey = null;
+function showSpecific(key) {
+  var S = document.getElementById("specific");
+  if (key === lastKey) return;
+  lastKey = key; S.innerHTML = "";
+  document.getElementById("who").textContent = key ? D.characters[key].name : "chọn một nhân vật";
+  if (!key) return;
+  var C = D.characters[key];
+  C.specific.forEach(function (id) {
+    var M = C.motions[id];
+    S.appendChild(btn(M.label, M.color, M.tween ? "tween" : "giữ", function () { jsfl("chibiApply", id); }));
+  });
+}
+// theo dõi nhân vật đang chọn để hiện đúng động tác riêng
+setInterval(function () {
+  jsfl("chibiSelectedKey", "", function (r) { showSpecific(D.characters[r] ? r : null); });
+}, 1500);
+</script>
+</body>
+</html>

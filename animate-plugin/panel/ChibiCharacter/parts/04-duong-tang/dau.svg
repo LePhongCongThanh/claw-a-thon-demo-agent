@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="300" viewBox="0 0 220 300"><rect x="0" y="0" width="1" height="1" fill="#000000" opacity="0.01"/><rect x="219" y="299" width="1" height="1" fill="#000000" opacity="0.01"/>
+<circle cx="110" cy="102" r="37" fill="#fde6d4" stroke="#2b2b2b" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M74 86 Q110 72 146 86 L144 74 Q110 62 76 74 Z" fill="#f2c14e" stroke="#2b2b2b" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5"/>
+<path d="M74 72 Q82 46.8 90 72 Z" fill="#f2c14e" stroke="#2b2b2b" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5"/>
+<circle cx="82" cy="63.9" r="2.6" fill="#e0524a"/>
+<path d="M88 72 Q96 38.400000000000006 104 72 Z" fill="#f2c14e" stroke="#2b2b2b" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5"/>
+<circle cx="96" cy="61.2" r="2.6" fill="#e0524a"/>
+<path d="M102 72 Q110 32.800000000000004 118 72 Z" fill="#f2c14e" stroke="#2b2b2b" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5"/>
+<circle cx="110" cy="59.4" r="2.6" fill="#e0524a"/>
+<path d="M116 72 Q124 38.400000000000006 132 72 Z" fill="#f2c14e" stroke="#2b2b2b" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5"/>
+<circle cx="124" cy="61.2" r="2.6" fill="#e0524a"/>
+<path d="M130 72 Q138 46.8 146 72 Z" fill="#f2c14e" stroke="#2b2b2b" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5"/>
+<circle cx="138" cy="63.9" r="2.6" fill="#e0524a"/>
+<path d="M91 107 Q97 101 103 107" fill="none" stroke="#2b2b2b" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6"/><path d="M117 107 Q123 101 129 107" fill="none" stroke="#2b2b2b" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6"/><ellipse cx="92" cy="116" rx="6" ry="3.5" fill="#f7a8a8" opacity="0.8"/><ellipse cx="128" cy="116" rx="6" ry="3.5" fill="#f7a8a8" opacity="0.8"/><path d="M105 120 Q110 124 115 120" fill="none" stroke="#2b2b2b" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.4"/></svg>

@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="220" height="300" viewBox="0 0 220 300"><style>.keep-stroke *{vector-effect:non-scaling-stroke}</style><rect x="157.0" y="44" width="6" height="224" rx="3.0" fill="#8a5a34" stroke="#2b2b2b" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="300" viewBox="0 0 220 300"><style>.keep-stroke *{vector-effect:non-scaling-stroke}</style><!--part:do-vat-->
+<rect x="157.0" y="44" width="6" height="224" rx="3.0" fill="#8a5a34" stroke="#2b2b2b" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/>
 <rect x="142" y="30" width="36" height="12" rx="3" fill="#9aa3ad" stroke="#2b2b2b" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/>
 <line x1="146" y1="42" x2="146" y2="52" stroke="#2b2b2b" stroke-width="2.5"/>
 <line x1="152" y1="42" x2="152" y2="52" stroke="#2b2b2b" stroke-width="2.5"/>
@@ -6,12 +7,17 @@
 <line x1="164" y1="42" x2="164" y2="52" stroke="#2b2b2b" stroke-width="2.5"/>
 <line x1="170" y1="42" x2="170" y2="52" stroke="#2b2b2b" stroke-width="2.5"/>
 <line x1="176" y1="42" x2="176" y2="52" stroke="#2b2b2b" stroke-width="2.5"/>
-<ellipse cx="96" cy="268" rx="12" ry="5" fill="#2b2b2b"/><ellipse cx="124" cy="268" rx="12" ry="5" fill="#2b2b2b"/>
+<!--part:chan-trai--><ellipse cx="96" cy="268" rx="12" ry="5" fill="#2b2b2b"/><!--part:chan-phai--><ellipse cx="124" cy="268" rx="12" ry="5" fill="#2b2b2b"/>
+<!--part:than-->
 <path d="M68 140 Q62 236 70 260 Q74 266 84 266 H136 Q146 266 150 260 Q158 236 152 140 Q110 126 68 140 Z" fill="#2f3e6b" stroke="#2b2b2b" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" />
+<!--part:bung-->
 <path d="M96 142 Q88 190 98 224 Q110 232 122 224 Q132 190 124 142 Z" fill="#f7c1c1" stroke="#2b2b2b" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5"/>
-<rect x="68" y="214" width="84" height="10" fill="#8a5a34" stroke="#2b2b2b" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5"/>
 <circle cx="110" cy="196" r="2" fill="#2b2b2b"/>
+<!--part:that-lung-->
+<rect x="68" y="214" width="84" height="10" fill="#8a5a34" stroke="#2b2b2b" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5"/>
+<!--part:tay-->
 <circle cx="160" cy="190" r="7" fill="#fde6d4" stroke="#2b2b2b" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/>
+<!--part:dau-->
 <path d="M76 72 L66 48 L94 62 Z" fill="#f7c1c1" stroke="#2b2b2b" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/>
 <path d="M144 72 L154 48 L126 62 Z" fill="#f7c1c1" stroke="#2b2b2b" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/>
 <circle cx="110" cy="102" r="40" fill="#f7c1c1" stroke="#2b2b2b" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>

@@ -1,13 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="220" height="300" viewBox="0 0 220 300"><style>.keep-stroke *{vector-effect:non-scaling-stroke}</style><path d="M78 232 Q30 236 32 196 Q36 166 62 176 Q70 186 58 194 Q50 184 46 198 Q48 222 80 216" fill="#b5733c" stroke="#2b2b2b" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="300" viewBox="0 0 220 300"><style>.keep-stroke *{vector-effect:non-scaling-stroke}</style><!--part:duoi-->
+<path d="M78 232 Q30 236 32 196 Q36 166 62 176 Q70 186 58 194 Q50 184 46 198 Q48 222 80 216" fill="#b5733c" stroke="#2b2b2b" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<!--part:do-vat-->
 <rect x="156.0" y="34" width="8" height="234" rx="4.0" fill="#c0392b" stroke="#2b2b2b" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/>
 <rect x="155" y="34" width="10" height="16" rx="3" fill="#f2c14e" stroke="#2b2b2b" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/>
 <rect x="155" y="252" width="10" height="16" rx="3" fill="#f2c14e" stroke="#2b2b2b" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/>
-<ellipse cx="96" cy="268" rx="12" ry="5" fill="#2b2b2b"/><ellipse cx="124" cy="268" rx="12" ry="5" fill="#2b2b2b"/>
+<!--part:chan-trai--><ellipse cx="96" cy="268" rx="12" ry="5" fill="#2b2b2b"/><!--part:chan-phai--><ellipse cx="124" cy="268" rx="12" ry="5" fill="#2b2b2b"/>
+<!--part:than-->
 <path d="M70 140 Q64 236 72 260 Q76 266 86 266 H134 Q144 266 148 260 Q156 236 150 140 Q110 126 70 140 Z" fill="#f2a93b" stroke="#2b2b2b" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" />
 <path d="M72 210 H148 L150 262 Q110 270 70 262 Z" fill="#e27a24" stroke="#2b2b2b" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/>
 <path d="M88 140 L110 176 L132 140" fill="#f6d36b" stroke="#2b2b2b" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5"/>
 <rect x="70" y="200" width="80" height="10" fill="#7a3d1c" stroke="#2b2b2b" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5"/>
+<!--part:tay-->
 <circle cx="160" cy="190" r="7" fill="#fde6d4" stroke="#2b2b2b" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/>
+<!--part:dau-->
 <circle cx="70" cy="104" r="12" fill="#f4c7a5" stroke="#2b2b2b" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/>
 <circle cx="150" cy="104" r="12" fill="#f4c7a5" stroke="#2b2b2b" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/>
 <circle cx="110" cy="100" r="39" fill="#b5733c" stroke="#2b2b2b" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
