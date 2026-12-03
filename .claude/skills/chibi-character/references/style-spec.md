@@ -3,6 +3,55 @@
 Tài liệu chuẩn để dựng **bất kì nhân vật mới** theo cùng phong cách với bộ Tây Du Ký trong thư mục này.
 Mọi số đo tính theo đơn vị SVG (px) trên khung chuẩn. Mã nguồn tham chiếu: [scripts/gen_characters.py](../scripts/gen_characters.py).
 
+> **Từ 12/2026, mọi nhân vật mới theo 4 quy tắc ở mục 0** (góc 3/4, không cánh tay, không miệng, 6 biểu cảm).
+> 8 nhân vật cũ (Tây Du Ký + Edison) vẫn là góc chính diện, đừng lấy khuôn mặt, cánh tay hay miệng của chúng làm mẫu.
+> Khung, tỉ lệ, nét, bảng màu (mục 1–9) vẫn giữ nguyên.
+
+---
+
+## 0. Bốn quy tắc cho nhân vật mới
+
+| # | Quy tắc | Cách làm trong `gen_characters.py` |
+|---|---|---|
+| 1 | **Góc 3/4, mặt hướng phải** | Mặt bằng `face_part()`, tai sau bằng `ear34()`, chân bằng `feet34()`, chi tiết mặt trước của thân đặt trên trục `FRONT = 118` |
+| 2 | **Không vẽ cánh tay**, bàn tay chỉ hiện khi thao tác | Chỉ dùng bàn tay tròn `hand()`. Không cầm đồ vật thì khai báo `"hidden": ["tay"]` trong `RIG`, và hình thái nào cần tay thì đặt `"tay": {"a": 100}` |
+| 3 | **Mặc định không vẽ miệng** | Biểu cảm `binh-thuong` chỉ có mắt nhắm cười và má hồng. Miệng chỉ xuất hiện ở 5 biểu cảm còn lại |
+| 4 | **6 biểu cảm cho mọi nhân vật dáng người** | `face_part()` tự sinh đủ 6 biểu cảm; script xuất thêm `<mã>-bieu-cam.svg`. Thú bốn chân (`"kind": "thu-4-chan"`) được miễn |
+
+### 0.1 Hình học góc 3/4
+
+| Chi tiết | Thông số |
+|---|---|
+| Đầu | Giữ nguyên: tròn r 37 tại (110, 100) |
+| Tâm mặt | Lệch phải `TURN = 8`: mặt ở `(118, 104)` |
+| Mắt gần (trái) | `x = fx − 12`, rộng đủ |
+| Mắt xa (phải) | `x = fx + 12`, hẹp còn **85%** |
+| Má hồng | Gần: rx 6 ry 3.5 tại `fx − 18`; xa: rx 4.5 ry 3.2 tại `fx + 17` |
+| Tai | Chỉ một tai ở phía sau (trái) tại `cx − 27…−35`, vẽ sau đầu, trước tóc. Tai phải bị đầu che |
+| Tóc | Khối tóc dày ở phía sau (trái), mái hất về phía mặt (phải). Không che tai |
+| Thân | Giữ dáng hạt đậu. Cổ áo, nút, thắt lưng, nơ dồn về trục `x = 118` |
+| Chân | Chân sau (trái) `(99, 267)` rx 11; chân trước (phải) `(125, 268)` rx 12.5. Pivot dùng `PIVOTS_34` |
+| Đạo cụ | Vẫn ở bên phải nhân vật (phía mặt hướng tới) |
+
+### 0.2 Sáu biểu cảm
+
+| Mã | Mắt | Lông mày | Miệng | Thêm |
+|---|---|---|---|---|
+| `binh-thuong` | Nhắm cười (cung lên) | Không | **Không** | Má hồng |
+| `vui` | Nhắm cười cong hơn | Không | Há hình chữ D, tô `#a33a32` | Má hồng đậm |
+| `buon` | Chấm r 3.4 | Đầu trong nhướng lên | Cung úp nhỏ | Giọt nước mắt dưới mắt gần, má nhạt |
+| `gian` | Chấm r 3.6 | Đầu trong cụp xuống, dày 3.5 | Cung úp | Dấu nổi gân đỏ trên đầu, không má hồng |
+| `ngac-nhien` | Chấm to r 4.8 | Cung nhướng cao | Chữ O nhỏ | Má hồng |
+| `so` | Chấm nhỏ r 3 | Đầu trong nhướng lên | Lượn sóng | Giọt mồ hôi phía sau đầu, không má hồng |
+
+Mọi biểu cảm có điểm sáng trắng r 1.3 trong mắt mở. Không vẽ mũi, lông mi.
+
+### 0.3 Bàn tay khi thao tác
+
+- Bàn tay là hình tròn lơ lửng r 7–8 (`hand()`), không nối với thân bằng cánh tay hay tay áo.
+- Nhân vật **cầm đồ vật** thì bàn tay luôn hiện, đặt ở điểm cầm.
+- Nhân vật **không cầm gì** thì bàn tay ẩn khi nghỉ (`hidden`). Bàn tay chỉ hiện trong các hình thái cần tay (vẫy, chỉ, chào), ở cạnh má hoặc trước bụng.
+
 ---
 
 ## 1. Khung vẽ (canvas)

@@ -100,6 +100,7 @@ function chibiBuildSymbol(doc, base, key, C, sym) {
         el.setTransformationPoint({ x: P.pivot[0], y: P.pivot[1] });
         var m = el.matrix;
         el.setPersistentData("chibi_rest", "string", [m.a, m.b, m.c, m.d, m.tx, m.ty].join(","));
+        if (P.hidden) { el.colorMode = "alpha"; el.colorAlphaPercent = 0; }  // vd ban tay: chi hien khi thao tac
     }
     doc.exitEditMode();
 }
@@ -244,7 +245,7 @@ function chibiApply(base, motionId) {
         if (li < 0) continue;
         var fr = chibiKeyframe(tl, li, start);
         if (!fr.elements.length) continue;
-        var t0 = moving[P.name] ? M.keys[0].t[P.name] : [0, 0, 0, 1, 1, 100];
+        var t0 = moving[P.name] ? M.keys[0].t[P.name] : [0, 0, 0, 1, 1, P.hidden ? 0 : 100];
         chibiPose(fr.elements[0], chibiRest(fr.elements[0]), P.pivot, t0);
     }
 

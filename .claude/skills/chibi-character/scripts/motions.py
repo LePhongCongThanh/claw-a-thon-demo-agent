@@ -13,7 +13,8 @@ Một chuyển động gồm:
   "@upper"      mọi bộ phận trừ chân và bộ phận đứng yên, biến đổi quanh điểm tựa BASE của nhân vật
   "@all"        mọi bộ phận trừ bộ phận đứng yên, quanh BASE
 
-Biến đổi: dx, dy (px), r (độ, dương = theo chiều kim đồng hồ), sx, sy (tỉ lệ), a (độ trong suốt 0–100).
+Biến đổi: dx, dy (px), r (độ, dương = theo chiều kim đồng hồ), sx, sy (tỉ lệ), a (độ đục 0–100, giá trị tuyệt đối).
+Bộ phận ẩn khi nghỉ (RIG "hidden", vd "tay"): độ đục mặc định 0, chuyển động nào cần thì đặt "a": 100.
 Bộ phận nhân vật không có thì bỏ qua, nên một chuyển động chung dùng được cho mọi nhân vật.
 """
 import math
@@ -184,10 +185,11 @@ def _apply_own(t, ot):
     t[2] += ot.get("r", 0.0)
     t[3] *= ot.get("sx", 1.0)
     t[4] *= ot.get("sy", 1.0)
-    t[5] *= ot.get("a", 100.0) / 100.0
+    if "a" in ot:
+        t[5] = float(ot["a"])   # độ đục riêng là giá trị tuyệt đối (để hiện được bộ phận đang ẩn)
 
 
-def resolve(motion, part_names, pivot_of, base, follow, static):
+def resolve(motion, part_names, pivot_of, base, follow, static, hidden=()):
     """Trả về {"keys": [{"f": khung, "t": {bộ phận: [dx,dy,r,sx,sy,a]}}], "parts": [...]} đã giải sẵn."""
     leaders = [p for p in part_names if p not in follow]
     out_keys = []
@@ -196,6 +198,8 @@ def resolve(motion, part_names, pivot_of, base, follow, static):
         res = {}
         for p in leaders:
             t = list(IDENT)
+            if p in hidden:
+                t[5] = 0.0                    # ẩn khi nghỉ: chỉ hiện khi chuyển động đặt "a"
             if p not in static:
                 if "@all" in spec:
                     _apply_group(t, spec["@all"], pivot_of(p), base)
@@ -220,14 +224,14 @@ def resolve(motion, part_names, pivot_of, base, follow, static):
     return {"parts": used, "keys": keys}
 
 
-def build_character(key, parts, pivot_of, base, follow, static):
+def build_character(key, parts, pivot_of, base, follow, static, hidden=()):
     """Giải toàn bộ chuyển động chung + riêng cho một nhân vật."""
     motions, specific = {}, []
     for mid, m in GENERIC.items():
-        r = resolve(m, parts, pivot_of, base, follow, static)
+        r = resolve(m, parts, pivot_of, base, follow, static, hidden)
         motions[mid] = {"label": m["label"], "color": m["color"], "tween": m["tween"], "length": m["length"], **r}
     for mid, m in SPECIFIC.get(key, {}).items():
-        r = resolve(m, parts, pivot_of, base, follow, static)
+        r = resolve(m, parts, pivot_of, base, follow, static, hidden)
         motions[mid] = {"label": m["label"], "color": m.get("color", "#d9a441"), "tween": m["tween"],
                         "length": m["length"], **r}
         specific.append(mid)

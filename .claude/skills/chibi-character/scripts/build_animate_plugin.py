@@ -49,10 +49,12 @@ def build_data():
         parts = G.split_parts(g)
         names = [p for p, _ in parts]
         pv = lambda p, key=key: G.pivot_of(key, p)
-        motions, specific = MO.build_character(key, names, pv, G.base_of(key), G.FOLLOW, G.STATIC)
+        hid = G.hidden_of(key) | {p for p in names if G.FOLLOW.get(p) in G.hidden_of(key)}
+        motions, specific = MO.build_character(key, names, pv, G.base_of(key), G.FOLLOW, G.STATIC, hid)
         data["characters"][key] = {
             "name": name,
-            "parts": [{"name": p, "pivot": list(pv(p))} for p in names],
+            "parts": [dict({"name": p, "pivot": list(pv(p))}, **({"hidden": True} if p in hid else {}))
+                      for p in names],
             "motions": motions,
             "specific": specific,
         }

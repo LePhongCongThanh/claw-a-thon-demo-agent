@@ -39,8 +39,31 @@ def check(key):
             err.append(f"thiếu bộ phận bắt buộc '{req}'")
     if "chan-trai" not in names or "chan-phai" not in names:
         warn.append("không có chan-trai/chan-phai: động tác Đi bộ sẽ chỉ nhún người (được nếu nhân vật ngồi/bay)")
-    if "tay" not in names:
-        warn.append("không có bộ phận 'tay': Giật mình sẽ không giơ tay")
+    legacy = key in G.LEGACY_FRONT
+    hidden = G.hidden_of(key)
+    for h in hidden - set(names):
+        err.append(f"RIG hidden có '{h}' nhưng nhân vật không có bộ phận này")
+    if legacy:
+        if "tay" not in names:
+            warn.append("không có bộ phận 'tay': Giật mình sẽ không giơ tay")
+    else:
+        # quy tắc góc 3/4: không cánh tay, bàn tay chỉ hiện khi thao tác, không miệng, 6 biểu cảm
+        if "tay-ao" in names:
+            err.append("có bộ phận 'tay-ao' (cánh tay): nhân vật mới không vẽ cánh tay, chỉ bàn tay tròn")
+        if "tay" in names and "tay" not in hidden and "do-vat" not in names:
+            err.append("bàn tay hiện sẵn mà không cầm đồ vật: thêm 'tay' vào RIG hidden để nó chỉ hiện khi thao tác")
+        if "tay" in hidden and not any(
+                "a" in tr for m in MO.SPECIFIC.get(key, {}).values() for _, tgt in m.get("keys", [])
+                for t, tr in tgt.items() if t == "tay"):
+            warn.append("'tay' ẩn khi nghỉ nhưng không hình thái riêng nào cho nó hiện (đặt \"tay\": {\"a\": 100})")
+        if G.is_humanoid(key):
+            if key not in G.FACES or "mat" not in names:
+                err.append("nhân vật dáng người phải vẽ mặt bằng face_part() (bộ phận 'mat', góc 3/4, đủ 6 biểu cảm)")
+            else:
+                name_, g_ = G.chars[key]
+                for ex in G.EXPRESSIONS:
+                    if ex != "binh-thuong" and G.with_expression(key, g_, ex) == g_:
+                        err.append(f"biểu cảm '{ex}' không thay được mặt (mặt bị sửa tay sau face_part?)")
     for p in names:
         try:
             G.pivot_of(key, p)
@@ -89,7 +112,8 @@ def check(key):
                     ra, rb = a.get(t, {}).get("r", 0), b.get(t, {}).get("r", 0)
                     if abs(rb - ra) > 90:
                         err.append(f"{tag} khung {f0}→{f1}: '{t}' xoay {rb - ra}° giữa 2 khoá tween (tối đa 90°, nên 60°)")
-        res = MO.resolve(m, names, lambda p: G.pivot_of(key, p), G.base_of(key), G.FOLLOW, G.STATIC)
+        hid = hidden | {p for p in names if G.FOLLOW.get(p) in hidden}
+        res = MO.resolve(m, names, lambda p: G.pivot_of(key, p), G.base_of(key), G.FOLLOW, G.STATIC, hid)
         if not res["parts"]:
             err.append(f"{tag} không làm bộ phận nào cử động")
     return err, warn
@@ -107,6 +131,16 @@ def strips(key, outdir):
         subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--window-size=1500,420",
                         "--virtual-time-budget=2000", f"--screenshot={png}",
                         f"file://{plug}/preview.html?strip={key}:{mid}"],
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=60)
+        out.append(png)
+    if key in G.FACES:   # sheet 6 biểu cảm
+        svg = os.path.join(outdir, f"{key}_bieu-cam.svg")
+        open(svg, "w").write(G.expression_sheet(key))
+        png = svg[:-4] + ".png"
+        n = len(G.EXPRESSIONS)
+        subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=2",
+                        f"--window-size={G.W * n},{G.H + 34}", "--default-background-color=ffffffff",
+                        f"--screenshot={png}", f"file://{svg}"],
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=60)
         out.append(png)
     return out

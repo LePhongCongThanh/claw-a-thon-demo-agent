@@ -49,6 +49,94 @@ def P(name):
 def feet(cx, y, color=K):
     return P("chan-trai") + f'<ellipse cx="{cx-14}" cy="{y}" rx="12" ry="5" fill="{color}"/>' + P("chan-phai") + f'<ellipse cx="{cx+14}" cy="{y}" rx="12" ry="5" fill="{color}"/>'
 
+# ---------------------------------------------------------------------------
+# GÓC 3/4 (chuẩn cho nhân vật mới từ 12/2026): mặt hướng sang phải, không cánh tay,
+# mặc định không vẽ miệng, 6 biểu cảm. 8 nhân vật cũ (LEGACY_FRONT) vẫn là góc chính diện.
+LEGACY_FRONT = {"01-quan-am", "02-nhu-lai", "03-ngo-khong", "04-duong-tang", "05-bat-gioi",
+                "06-sa-tang", "07-bach-long-ma", "08-edison"}
+TURN = 8            # tâm mặt lệch sang phải so với tâm đầu
+FRONT = 118         # trục mặt trước của thân (cúc áo, cổ áo, thắt nơ) khi nhân vật quay 3/4
+PIVOTS_34 = {"chan-trai": (99, 267), "chan-phai": (125, 268)}
+EXPRESSIONS = {      # mã -> nhãn
+    "binh-thuong": "Bình thường", "vui": "Vui", "buon": "Buồn",
+    "gian": "Giận", "ngac-nhien": "Ngạc nhiên", "so": "Sợ",
+}
+FACES = {}          # mã nhân vật -> (cx, cy, kwargs) để vẽ lại mặt theo từng biểu cảm
+
+def _eye_dot(x, y, r, w):
+    return (f'<ellipse cx="{x}" cy="{y}" rx="{r*w:.2f}" ry="{r}" fill="{K}"/>'
+            f'<circle cx="{x+1.1*w:.2f}" cy="{y-1.3}" r="1.3" fill="#fff"/>')
+
+def face34(cx, cy, expr="binh-thuong", gap=12, blush=True):
+    """Mặt góc 3/4 hướng phải. (cx, cy) là tâm ĐẦU và độ cao mặt (như face()); mặt tự lệch TURN px.
+    Mắt gần (trái) rộng đủ, mắt xa (phải) hẹp 85%. Chỉ biểu cảm khác 'binh-thuong' mới có miệng."""
+    if expr not in EXPRESSIONS:
+        raise ValueError(f"biểu cảm '{expr}' không có; chọn: {', '.join(EXPRESSIONS)}")
+    fx, fy = cx + TURN, cy
+    eyes = ((fx - gap, 1.0, 1), (fx + gap, 0.85, -1))   # (x, độ rộng, hướng phía trong: +1 = sang phải)
+    s = ""
+    blush_a = {"binh-thuong": 0.8, "vui": 0.95, "buon": 0.5, "ngac-nhien": 0.8}.get(expr, 0) if blush else 0
+    if blush_a:
+        s += f'<ellipse cx="{fx-gap-6}" cy="{fy+10}" rx="6" ry="3.5" fill="#f7a8a8" opacity="{blush_a}"/>'
+        s += f'<ellipse cx="{fx+gap+5}" cy="{fy+10}" rx="4.5" ry="3.2" fill="#f7a8a8" opacity="{blush_a}"/>'
+    for x, w, inn in eyes:
+        hw = 6 * w
+        if expr in ("binh-thuong", "vui"):
+            up = 7 if expr == "vui" else 5
+            s += f'<path d="M{x-hw:.2f} {fy+1} Q{x} {fy-up} {x+hw:.2f} {fy+1}" fill="none" {S} stroke-width="2.6"/>'
+        elif expr == "ngac-nhien":
+            s += _eye_dot(x, fy - 1, 4.8, w)
+            s += f'<path d="M{x-hw:.2f} {fy-12} Q{x} {fy-17} {x+hw:.2f} {fy-12}" fill="none" {S} stroke-width="2.4"/>'
+        else:
+            r = {"buon": 3.4, "gian": 3.6, "so": 3.0}[expr]
+            s += _eye_dot(x, fy, r, w)
+            lo, hi = (fy - 8, fy - 13) if expr != "gian" else (fy - 12, fy - 7)
+            # lông mày: đầu phía trong cao (buồn, sợ) hoặc thấp (giận)
+            x_out, x_in = x - inn * hw, x + inn * hw
+            sw = 3.5 if expr == "gian" else 2.6
+            s += f'<path d="M{x_out:.2f} {lo} L{x_in:.2f} {hi}" fill="none" {S} stroke-width="{sw}"/>'
+    mx = fx + 1
+    if expr == "vui":
+        s += f'<path d="M{mx-6} {fy+12} Q{mx} {fy+23} {mx+6} {fy+12} Z" fill="#a33a32" {S} stroke-width="2.2"/>'
+    elif expr == "buon":
+        s += f'<path d="M{mx-4} {fy+17} Q{mx} {fy+13} {mx+4} {fy+17}" fill="none" {S} stroke-width="2.4"/>'
+        s += f'<path d="M{fx-gap-2} {fy+6} Q{fx-gap-5} {fy+12} {fx-gap-2} {fy+13} Q{fx-gap+1} {fy+12} {fx-gap-2} {fy+6} Z" fill="#9cc9e8" stroke="#5b8fb8" stroke-width="1.5"/>'
+    elif expr == "gian":
+        s += f'<path d="M{mx-5} {fy+17} Q{mx} {fy+12} {mx+5} {fy+17}" fill="none" {S} stroke-width="2.6"/>'
+        ax, ay = fx + 20, fy - 30   # dấu nổi gân
+        s += (f'<path d="M{ax-6} {ay-2} Q{ax-2} {ay-2} {ax-2} {ay-6} M{ax+2} {ay-6} Q{ax+2} {ay-2} {ax+6} {ay-2} '
+              f'M{ax+6} {ay+2} Q{ax+2} {ay+2} {ax+2} {ay+6} M{ax-2} {ay+6} Q{ax-2} {ay+2} {ax-6} {ay+2}" '
+              f'fill="none" stroke="#c0392b" stroke-width="2.4" stroke-linecap="round"/>')
+    elif expr == "ngac-nhien":
+        s += f'<ellipse cx="{mx}" cy="{fy+16}" rx="3.2" ry="4.2" fill="#a33a32" {S} stroke-width="2.2"/>'
+    elif expr == "so":
+        s += (f'<path d="M{mx-7} {fy+16} q2 -3 3.5 0 t3.5 0 t3.5 0 t3.5 0" fill="none" {S} stroke-width="2.2"/>')
+        dx_, dy_ = fx + 27, fy - 16  # giọt mồ hôi
+        s += f'<path d="M{dx_} {dy_-7} Q{dx_+5} {dy_+1} {dx_} {dy_+3} Q{dx_-5} {dy_+1} {dx_} {dy_-7} Z" fill="#9cc9e8" stroke="#5b8fb8" stroke-width="1.6"/>'
+    return s
+
+def face_part(key, cx, cy, expr="binh-thuong", **kw):
+    """Gắn nhãn bộ phận 'mat' và vẽ mặt 3/4. Ghi lại để xuất đủ 6 biểu cảm cho nhân vật `key`."""
+    FACES[key] = (cx, cy, kw)
+    return P("mat") + face34(cx, cy, expr, **kw)
+
+def with_expression(key, g, expr):
+    """Trả về bản sao danh sách phần tử của nhân vật với mặt đổi sang biểu cảm `expr`."""
+    cx, cy, kw = FACES[key]
+    old, new = face34(cx, cy, "binh-thuong", **kw), face34(cx, cy, expr, **kw)
+    return [x.replace(old, new) for x in g]
+
+def ear34(cx, cy, fill=None):
+    """Tai phía sau (bên trái) khi quay 3/4. Vẽ SAU đầu, TRƯỚC tóc. Tai bên phải bị đầu che nên không vẽ."""
+    fill = fill or SKIN
+    return (f'<path d="M{cx-27} {cy-1} Q{cx-35} {cy+6} {cx-26} {cy+14} Q{cx-21} {cy+7} {cx-27} {cy-1} Z" fill="{fill}" {S} stroke-width="3"/>'
+            f'<path d="M{cx-28} {cy+4} Q{cx-25} {cy+7} {cx-27} {cy+10}" fill="none" stroke="#e0a98f" stroke-width="1.8" stroke-linecap="round"/>')
+
+def feet34(cx, y, color=K):
+    """Hai bàn chân góc 3/4: chân sau (trái) hơi cao và nhỏ, cả hai mũi chân hướng sang phải."""
+    return (P("chan-trai") + f'<ellipse cx="{cx-11}" cy="{y-1}" rx="11" ry="4.5" fill="{color}"/>'
+            + P("chan-phai") + f'<ellipse cx="{cx+15}" cy="{y}" rx="12.5" ry="5" fill="{color}"/>')
+
 chars = {}
 cx = 110
 
@@ -355,7 +443,7 @@ def wrap(inner, w=W, h=H):
 DEFAULT_PIVOTS = {"dau": (110, 137), "than": (110, 266), "chan-trai": (96, 268), "chan-phai": (124, 268),
                   "hao-quang": (110, 98), "hoa-sen": (110, 262)}
 FOLLOW = {"toc-sau": "dau", "duoi": "than", "that-lung": "than", "yen": "than",
-          "anh-sang": "do-vat", "tay-ao": "tay"}
+          "anh-sang": "do-vat", "tay-ao": "tay", "mat": "dau"}
 STATIC = {"hoa-sen"}
 RIG = {
     "01-quan-am":      {"pivots": {"tay": (150, 186), "do-vat": (150, 181)}},
@@ -364,7 +452,7 @@ RIG = {
     "04-duong-tang":   {"pivots": {"tay": (158, 186), "do-vat": (158, 186), "dau": (110, 139)}},
     "05-bat-gioi":     {"pivots": {"tay": (160, 190), "do-vat": (160, 190), "dau": (110, 142), "bung": (110, 190)}},
     "06-sa-tang":      {"pivots": {"tay": (160, 192), "do-vat": (160, 192)}},
-    "07-bach-long-ma": {"pivots": {"dau": (150, 104), "than": (100, 214), "chan-trai": (90, 200), "chan-phai": (110, 200)},
+    "07-bach-long-ma": {"kind": "thu-4-chan", "pivots": {"dau": (150, 104), "than": (100, 214), "chan-trai": (90, 200), "chan-phai": (110, 200)},
                         "base": (70, 262)},
     "08-edison":       {"pivots": {"tay": (165, 140), "do-vat": (165, 136)}},
 }
@@ -393,6 +481,33 @@ def pivot_of(key, part):
 def base_of(key):
     return RIG.get(key, {}).get("base", (110, 268))
 
+def hidden_of(key):
+    """Bộ phận ẩn ở tư thế nghỉ (vd bàn tay chỉ hiện khi thao tác). Khai báo RIG[key]["hidden"]."""
+    return set(RIG.get(key, {}).get("hidden", ()))
+
+def is_humanoid(key):
+    """Nhân vật dáng người (kể cả thú đứng hai chân) phải có 6 biểu cảm. Thú bốn chân: RIG kind 'thu-4-chan'."""
+    return RIG.get(key, {}).get("kind") != "thu-4-chan"
+
+def rest_view(key, g):
+    """Danh sách phần tử ở tư thế nghỉ: bỏ các bộ phận ẩn (vd bàn tay chỉ hiện khi thao tác)."""
+    hid = hidden_of(key)
+    hid |= {p for p in FOLLOW if FOLLOW[p] in hid}
+    if not hid:
+        return g
+    return [f"<!--part:{n}-->" + c for n, c in split_parts(g) if n not in hid]
+
+def expression_sheet(key):
+    """SVG xếp 6 biểu cảm của nhân vật cạnh nhau, có nhãn bên dưới."""
+    name, g = chars[key]
+    cells = []
+    for i, (ex, label) in enumerate(EXPRESSIONS.items()):
+        inner = "\n".join(rest_view(key, with_expression(key, g, ex)))
+        cells.append(f'<g transform="translate({i*W},0)">{inner}'
+                     f'<text x="{W/2}" y="{H+22}" text-anchor="middle" font-family="system-ui,sans-serif" '
+                     f'font-size="16" font-weight="700" fill="{K}">{label}</text></g>')
+    return wrap("".join(cells), W * len(EXPRESSIONS), H + 34)
+
 def main():
     OUT = sys.argv[1]
     ONLY = set(sys.argv[2].split(",")) if len(sys.argv) > 2 else None
@@ -401,7 +516,9 @@ def main():
     for k, (name, g) in chars.items():
         if ONLY and k not in ONLY:
             continue
-        open(os.path.join(OUT, k + ".svg"), "w").write(wrap("\n".join(g)))
+        open(os.path.join(OUT, k + ".svg"), "w").write(wrap("\n".join(rest_view(k, g))))
+        if k in FACES:
+            open(os.path.join(OUT, k + "-bieu-cam.svg"), "w").write(expression_sheet(k))
 
     if ONLY:
         print("ok"); return

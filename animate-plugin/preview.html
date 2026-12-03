@@ -64,7 +64,11 @@ function render(svg, key, M, f) {
   const C = DATA.characters[key];
   for (const p of C.parts) {
     const g = svg.querySelector(`[id="${key}--${p.name}"]`);
-    if (!M || !M.parts.includes(p.name)) { g.removeAttribute("transform"); g.removeAttribute("opacity"); continue; }
+    if (!M || !M.parts.includes(p.name)) {
+      g.removeAttribute("transform");
+      if (p.hidden) g.setAttribute("opacity", 0); else g.removeAttribute("opacity");
+      continue;
+    }
     const t = poseAt(M, p.name, f);
     g.setAttribute("transform", matrix(t, p.pivot));
     g.setAttribute("opacity", t[5] / 100);

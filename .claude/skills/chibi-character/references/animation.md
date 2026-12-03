@@ -21,9 +21,11 @@ Mã nguồn:
 | `do-vat` | Đồ vật cầm tay, gậy | **Phải khai báo**: điểm tay nắm |
 | `hao-quang` | Vầng hào quang | `(110, 98)` |
 | `hoa-sen` | Bệ sen (đứng yên) | `(110, 262)` |
+| `mat` | Mặt (nhân vật mới, `face_part()`), đi theo `dau` | Như `dau` |
 | `bung`, `yen`, `anh-sang`... | Bộ phận riêng của nhân vật | Khai báo trong `RIG` |
 
 - **Bộ phận đi theo** (`FOLLOW`): `toc-sau`→`dau`, `duoi`→`than`, `that-lung`→`than`, `yen`→`than`, `anh-sang`→`do-vat`, `tay-ao`→`tay`. Bộ phận đi theo dùng chung pivot và chuyển động với bộ phận chủ, rồi cộng thêm biến đổi riêng nếu có (ví dụ `anh-sang` đổi độ trong suốt khi bật đèn).
+- **Bộ phận ẩn khi nghỉ** (`RIG[key]["hidden"]`, thường là `["tay"]`): không có trong hình tĩnh, độ đục 0 ở mọi chuyển động, trừ khi chuyển động đặt `"a"` cho nó. Độ đục `a` của bộ phận là giá trị tuyệt đối, ví dụ `"tay": {"a": 100, "r": -10}` để hiện và vẫy tay. Plugin Animate đặt sẵn alpha 0 cho bộ phận ẩn.
 - **Bộ phận đứng yên** (`STATIC`): `hoa-sen`. Không bị ảnh hưởng bởi `@upper` hay `@all`.
 - **BASE**: điểm tựa cả người, mặc định `(110, 268)`. Thú bốn chân đặt ở móng sau, ví dụ ngựa `(70, 262)`, để động tác chồm lên xoay quanh chân sau.
 - Thú bốn chân: chia 4 chân thành 2 cặp chéo `chan-trai`, `chan-phai`, để động tác "Đi bộ" chung tự thành dáng đi nước kiệu.
@@ -76,7 +78,8 @@ python3 .claude/skills/chibi-character/scripts/check_character.py --all
 | Mức | Bắt được |
 |---|---|
 | `LỖI` (thoát mã 1) | Phần tử trước nhãn `P()` đầu tiên, bộ phận lặp, thiếu `dau`/`than`, thiếu pivot, **chưa có hình thái riêng**, mã trùng hình thái chung, thiếu trường, khung khoá không bắt đầu ở 0 hoặc không tăng dần, khoá cuối ≥ `length`, bộ phận không tồn tại, thuộc tính lạ, xoay quá 90° giữa 2 khoá tween, hình thái không làm gì cử động |
-| `CẢNH BÁO` | Không có chân hoặc tay, mới có 1 hình thái riêng, xoay quá 15° (trừ `do-vat`), dịch quá 20px, co giãn ngoài 0.85–1.15 |
+| `LỖI`, chỉ nhân vật mới | Có `tay-ao` (cánh tay); bàn tay hiện sẵn mà không cầm đồ vật; nhân vật dáng người không dùng `face_part()` hoặc biểu cảm không đổi được mặt |
+| `CẢNH BÁO` | Không có chân, nhân vật cũ không có tay, tay ẩn mà không hình thái riêng nào cho hiện, mới có 1 hình thái riêng, xoay quá 15° (trừ `do-vat`), dịch quá 20px, co giãn ngoài 0.85–1.15 |
 
 Cũng có thể chụp tay từng dải khung bằng trang xem trước, vì nó dùng đúng dữ liệu của plugin:
 
