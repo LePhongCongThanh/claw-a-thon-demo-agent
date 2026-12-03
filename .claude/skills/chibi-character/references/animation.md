@@ -40,7 +40,7 @@ Mã nguồn:
 
 ## 3. Hình thái riêng: cách thêm cho nhân vật mới
 
-Mỗi nhân vật nên có **1–2 động tác riêng** dựa trên dấu hiệu nhận diện của nó, thường là đồ vật cầm tay hoặc nét tính cách. Thêm vào `SPECIFIC["NN-ten"]` trong `motions.py`:
+Mỗi nhân vật **bắt buộc có ít nhất 1, nên 2 động tác riêng** dựa trên dấu hiệu nhận diện của nó: một gắn với đồ vật cầm tay hoặc dấu hiệu, một gắn với tính cách. Thiếu thì `check_character.py` báo `LỖI`. Thêm vào `SPECIFIC["NN-ten"]` trong `motions.py`:
 
 ```python
 "09-na-tra": {
@@ -66,7 +66,19 @@ Quy tắc để chuyển động trông đúng chất chibi:
 python3 .claude/skills/chibi-character/scripts/build_animate_plugin.py animate-plugin
 ```
 
-Kiểm tra bằng trang xem trước, vì nó dùng đúng dữ liệu của plugin. Chụp từng khung khoá rồi đọc ảnh:
+Cách nhanh nhất là dùng `check_character.py`. Nó kiểm tra rig và dữ liệu chuyển động, rồi với `--strips` thì tự đóng gói plugin vào thư mục tạm và chụp dải khung của mọi hình thái (chung + riêng):
+
+```bash
+python3 .claude/skills/chibi-character/scripts/check_character.py 09-na-tra --strips <thư-mục>
+python3 .claude/skills/chibi-character/scripts/check_character.py --all
+```
+
+| Mức | Bắt được |
+|---|---|
+| `LỖI` (thoát mã 1) | Phần tử trước nhãn `P()` đầu tiên, bộ phận lặp, thiếu `dau`/`than`, thiếu pivot, **chưa có hình thái riêng**, mã trùng hình thái chung, thiếu trường, khung khoá không bắt đầu ở 0 hoặc không tăng dần, khoá cuối ≥ `length`, bộ phận không tồn tại, thuộc tính lạ, xoay quá 90° giữa 2 khoá tween, hình thái không làm gì cử động |
+| `CẢNH BÁO` | Không có chân hoặc tay, mới có 1 hình thái riêng, xoay quá 15° (trừ `do-vat`), dịch quá 20px, co giãn ngoài 0.85–1.15 |
+
+Cũng có thể chụp tay từng dải khung bằng trang xem trước, vì nó dùng đúng dữ liệu của plugin:
 
 ```bash
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars \
