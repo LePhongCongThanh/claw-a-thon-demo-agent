@@ -133,7 +133,42 @@ Quy tắc: mỗi nhân vật dùng **1 màu chủ đạo cho thân + 1 màu nh�
 | Độ rộng cán | 6 (gỗ) – 8 (gậy kim loại), bo tròn hai đầu |
 | Đầu đạo cụ | Nằm trong vùng `y 18–52`, rộng tối đa 36 |
 | Bàn tay cầm | Vẽ **sau** cán, che lên cán ở `y ≈ 186–192` |
-| Đạo cụ nhỏ cầm tay (bình, quạt) | Cao ≤ 40, sát bàn tay phải |
+| Đạo cụ nhỏ cầm tay (bình, quạt) | Xem mục 6.1 |
+
+### 6.1 Đồ vật cầm/nắm trong tay: giới hạn kích thước
+
+Đồ vật nhỏ cầm trong tay (bóng đèn, bình, sách, quạt, cốc, điện thoại, hoa...) phải **nhỏ hơn hẳn cái đầu** để mắt người xem dừng ở khuôn mặt trước, nhưng **không được quá nhỏ**. Đồ vật quá nhỏ sẽ bị bàn tay lấn át, người xem không nhận ra đó là gì, và cũng không còn cách nào để đánh giá nó có cân đối với nhân vật hay không.
+
+| Quy tắc | Giá trị |
+|---|---|
+| **Giới hạn trên** | Cạnh lớn nhất (cao hoặc rộng, tính cả viền và phần trang trí như cành lá, nút, quai) **≤ 2/3 đường kính đầu = 2/3 × 74 ≈ 49px** |
+| **Giới hạn dưới** | Cạnh lớn nhất **≥ 2 lần đường kính bàn tay = 2 × 16 = 32px** (≈ 0.43 đầu) |
+| **Khoảng hợp lệ** | **32–49px**, tức 0.43–0.66 đường kính đầu |
+| Thân chính lộ ra | Phần thân chính (thân bình, bầu đèn, gáy sách...) rộng **≥ 20px** (lớn hơn bàn tay) và **ít nhất 70%** đồ vật không bị bàn tay che |
+| Không tính vào kích thước | Quầng sáng, tia sáng, hơi nước... (hiệu ứng mờ, không viền) |
+| Cách thu nhỏ | Vẽ ở cỡ dễ vẽ rồi bọc trong `<g class="keep-stroke" transform="translate(x y) scale(k) translate(-x -y)">`, với (x, y) là điểm tay cầm. Lớp `keep-stroke` giữ nét viền đúng 3px khi thu nhỏ (hàm `wrap()` đã có sẵn CSS cho lớp này) |
+| Vị trí | Đáy đồ vật chạm đỉnh bàn tay. Tay giơ cầm thì đồ vật nằm cạnh má, không che mặt |
+
+| Đánh dấu để đo | Bọc đồ vật trong nhóm có `class="prop"` và `data-prop="ten-do-vat"` (dùng chung với `keep-stroke`: `class="keep-stroke prop"`) |
+
+Ví dụ chuẩn (đo bằng `measure_props.py`):
+
+| Nhân vật | Đồ vật | Kích thước | So với đầu | So với bàn tay |
+|---|---|---|---|---|
+| Edison | Bóng đèn | 22 × 37px | 0.50 | 2.3 lần |
+| Quan Âm | Bình cam lồ + cành dương liễu | 24 × 47px | 0.63 | 2.9 lần |
+
+Đồ vật có chi tiết mảnh vươn ra (cành lá, dây, cán) nên ở nửa trên của khoảng (40–49px) để thân chính vẫn đủ to. Đồ vật gọn, đặc (bóng đèn, quả táo) có thể ở nửa dưới (32–40px).
+
+### 6.2 Cách tự đánh giá độ cân đối
+
+Đừng chỉ nhìn bằng mắt. Làm đủ 3 bước:
+
+1. **Đo bằng số:** chạy `python3 scripts/measure_props.py <file.svg>`. Script in kích thước thật (đã tính phép thu phóng và nét viền), tỉ lệ so với đầu và bàn tay, rồi báo `OK`, `QUÁ NHỎ` hoặc `QUÁ TO`. Chỉ dừng khi mọi đồ vật đều `OK`.
+2. **Thử ở cỡ nhỏ:** xem PNG ở cỡ khung gốc 220 × 300 (hoặc thu nhỏ một nửa) như khi đặt cạnh các nhân vật khác trong sheet. Phải nhận ra ngay đó là vật gì. Nếu phải nhìn kĩ mới thấy thì đồ vật đang quá nhỏ.
+3. **So độ nổi bật:** khuôn mặt vẫn phải là điểm nhìn đầu tiên. Đồ vật nên nổi bật hơn chi tiết nhỏ như nút áo, vương miện, nhưng kém hơn cái đầu.
+
+**Ngoại lệ:** vũ khí và gậy dài chạm đất (gậy Như Ý, tích trượng, cào, xẻng) không theo giới hạn này mà theo bảng ở trên: cán dài tới mặt đất, phần đầu rộng tối đa 36px.
 
 ## 7. Phụ kiện đầu và hào quang
 

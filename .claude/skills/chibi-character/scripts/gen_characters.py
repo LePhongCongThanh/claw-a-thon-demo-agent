@@ -67,11 +67,13 @@ g.append(f'<path d="M73 104 Q70 60 {cx} 58 Q150 60 147 104 Q140 76 {cx+2} 72 Q{c
 g.append(f'<path d="M94 60 L98 44 L104 54 L{cx} 40 L116 54 L122 44 L126 60 Z" fill="#f2c14e" {S} stroke-width="2.5"/>')
 g.append(f'<circle cx="{cx}" cy="52" r="3" fill="#e0524a"/>')
 g.append(face(cx, 104, mouth="smile"))
-# vase + willow
+# vase + willow — scale 0.68 quanh tay cầm (~24×47px, trong khoảng 32–49px)
+g.append('<g class="keep-stroke prop" data-prop="binh-cam-lo" transform="translate(150 181) scale(0.68) translate(-150 -186)">')
 g.append(f'<path d="M150 150 Q152 136 160 128" fill="none" stroke="#5f9e4a" stroke-width="2.5"/>')
 for (lx, ly, a) in [(156, 136, -40), (162, 128, 30), (150, 144, -60)]:
     g.append(f'<ellipse cx="{lx}" cy="{ly}" rx="7" ry="3" fill="#8cc76a" stroke="#4d8a3a" stroke-width="1.5" transform="rotate({a} {lx} {ly})"/>')
 g.append(f'<path d="M144 152 H156 L154 160 Q166 172 158 186 H142 Q134 172 146 160 Z" fill="#e9f3fb" {S} stroke-width="3"/>')
+g.append('</g>')
 g.append(hand(150, 186))
 chars["01-quan-am"] = ("Quan Âm", g)
 
@@ -241,12 +243,15 @@ chars["07-bach-long-ma"] = ("Bạch Long Mã", g)
 g = []
 SUIT = "#3a3f4b"
 # glow behind bulb
+# BULB scale 0.55: bóng đèn ~22×34px: nhỉnh hơn bàn tay (Ø16), dưới giới hạn 2/3 đầu (≈49px)
+g.append('<g class="keep-stroke" transform="translate(166 132) scale(0.55) translate(-166 -132)">')
 g.append(f'<circle cx="166" cy="98" r="34" fill="#fff3b0" opacity="0.7"/>')
 for a in range(-150, 31, 45):
     r1, r2 = 30, 40
     ax, ay = 166 + math.cos(math.radians(a)) * r1, 98 + math.sin(math.radians(a)) * r1
     bx, by = 166 + math.cos(math.radians(a)) * r2, 98 + math.sin(math.radians(a)) * r2
     g.append(f'<line x1="{ax:.1f}" y1="{ay:.1f}" x2="{bx:.1f}" y2="{by:.1f}" stroke="#f2c14e" stroke-width="3.5" stroke-linecap="round"/>')
+g.append('</g>')
 g.append(feet(cx, 268))
 g.append(body(cx, 140, 266, 40, SUIT))
 # shirt + lapels
@@ -262,11 +267,13 @@ g.append(f'<path d="M{cx} 214 Q96 224 82 216" fill="none" stroke="#f2c14e" strok
 # raised arm + hand holding bulb
 g.append(f'<path d="M140 190 Q160 176 164 150" fill="none" stroke="{K}" stroke-width="16" stroke-linecap="round"/>')
 g.append(f'<path d="M140 190 Q160 176 164 150" fill="none" stroke="{SUIT}" stroke-width="10" stroke-linecap="round"/>')
+g.append('<g class="keep-stroke prop" data-prop="bong-den" transform="translate(166 132) scale(0.55) translate(-166 -132)">')
 g.append(f'<rect x="158" y="118" width="16" height="14" rx="2" fill="#c9ced4" {S} stroke-width="3"/>')
 g.append(f'<path d="M159 122 H173 M159 127 H173" stroke="#8a8f9a" stroke-width="1.6"/>')
 g.append(f'<path d="M160 118 Q146 104 150 88 Q156 70 166 70 Q176 70 182 88 Q186 104 172 118 Z" fill="#fffbe0" {S} stroke-width="3"/>')
 g.append(f'<path d="M162 116 V104 L158 96 L163 92 L166 98 L169 92 L174 96 L170 104 V116" fill="none" stroke="#e27a24" stroke-width="2.2" stroke-linejoin="round"/>')
 g.append(f'<ellipse cx="157" cy="86" rx="3" ry="6" fill="#ffffff" transform="rotate(20 157 86)"/>')
+g.append('</g>')
 g.append(hand(165, 140, 8))
 # head
 g.append(f'<ellipse cx="73" cy="106" rx="6" ry="9" fill="{SKIN}" {S} stroke-width="3"/>')
@@ -294,7 +301,7 @@ def dedupe(tag):
     return out
 def wrap(inner, w=W, h=H):
     inner = re.sub(r'<[^>]+>', lambda m: dedupe(m.group(0)), inner)
-    return f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">{inner}</svg>'
+    return f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}"><style>.keep-stroke *{{vector-effect:non-scaling-stroke}}</style>{inner}</svg>'
 
 for k, (name, g) in chars.items():
     if ONLY and k not in ONLY:

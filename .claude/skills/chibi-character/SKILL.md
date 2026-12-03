@@ -12,6 +12,7 @@ Mục tiêu là mọi nhân vật mới **trông cùng một bộ** với nhữn
 - `references/style-spec.md`: bản vẽ kĩ thuật đầy đủ (khung, nét viền, tỉ lệ, công thức thân, khuôn mặt, bảng màu, đạo cụ, thứ tự lớp, biến thể thú bốn chân, mẫu SVG). **Đọc trước khi vẽ.**
 - `scripts/gen_characters.py`: mã dựng tất cả nhân vật hiện có cùng các helper `face()`, `body()`, `hand()`, `staff()`, `feet()`. Đây là ví dụ sống cho từng kiểu chi tiết (hào quang, tóc xoăn, mũ năm cánh, tay giơ cầm đồ vật, thú bốn chân).
 - `scripts/render_png.sh`: chuyển SVG thành PNG nền trong suốt 880×1200 bằng Chrome headless.
+- `scripts/measure_props.py`: đo đồ vật cầm tay (nhóm có class `prop`) và báo OK, QUÁ NHỎ hoặc QUÁ TO theo khoảng 32–49px.
 
 Nhân vật đã có trong script: `01-quan-am`, `02-nhu-lai`, `03-ngo-khong`, `04-duong-tang`, `05-bat-gioi`, `06-sa-tang`, `07-bach-long-ma`, `08-edison`.
 
@@ -27,12 +28,14 @@ Nhân vật đã có trong script: `01-quan-am`, `02-nhu-lai`, `03-ngo-khong`, `
    .claude/skills/chibi-character/scripts/render_png.sh characters/09-na-tra.svg
    ```
    Chạy không kèm mã nhân vật sẽ xuất lại tất cả và sheet Tây Du Ký `00-tat-ca.svg`.
-6. **Xem lại PNG** bằng cách đọc ảnh: kiểm tra chồng lớp, chi tiết bị che, đạo cụ ra ngoài vùng an toàn (`x 20–200`, `y 15–275`), nét lệch phong cách. Sửa rồi xuất lại cho tới khi ổn.
-7. **Gửi người dùng** file PNG (và SVG), kèm bảng ngắn mô tả 3 dấu hiệu đã chọn.
+6. **Đo đồ vật cầm tay** (nếu có): `python3 .claude/skills/chibi-character/scripts/measure_props.py characters/09-na-tra.svg`. Sửa tỉ lệ `scale` cho tới khi mọi đồ vật báo `OK`.
+7. **Xem lại PNG** bằng cách đọc ảnh, ở cả cỡ lớn lẫn cỡ nhỏ như trong sheet: kiểm tra chồng lớp, chi tiết bị che, đồ vật có nhận ra ngay không, đạo cụ ra ngoài vùng an toàn (`x 20–200`, `y 15–275`), nét lệch phong cách. Sửa rồi xuất lại cho tới khi ổn.
+8. **Gửi người dùng** file PNG (và SVG), kèm bảng ngắn mô tả 3 dấu hiệu đã chọn.
 
 ## Lưu ý
 
 - Một thẻ SVG không được có thuộc tính trùng (ví dụ hai lần `stroke-width`). Hàm `wrap()` trong script đã tự lọc, nên hãy luôn xuất qua script thay vì tự ghép chuỗi SVG.
+- **Đồ vật cầm/nắm trong tay** (bóng đèn, bình, sách, quạt...) có cạnh lớn nhất trong khoảng **32–49px**: không quá 2/3 đường kính đầu, và không nhỏ hơn 2 lần bàn tay. Quá to thì đồ vật tranh chỗ với khuôn mặt. Quá nhỏ thì bị bàn tay lấn át, người xem không nhận ra và cũng không đánh giá được nó có cân đối hay không. Bọc đồ vật trong `<g class="keep-stroke prop" data-prop="...">` để nét viền không mảnh đi khi thu phóng và để script đo được. Gậy và vũ khí dài chạm đất là ngoại lệ. Chi tiết ở mục 6.1–6.2 của bản đặc tả.
 - Không thêm gradient, đổ bóng hay chi tiết hiện thực. Phong cách mạnh nhờ khối đơn giản và nét đều.
 - Mặc định mắt nhắm cười. Chỉ mở mắt hoặc nhíu mày khi tính cách nhân vật cần (khỉ tinh nghịch, võ tướng dữ).
 - Khi người dùng góp ý làm thay đổi quy tắc chung (ví dụ "đầu to hơn nữa", "nét mảnh lại"), cập nhật `references/style-spec.md` để lần sau dùng luôn, và báo cho họ biết.

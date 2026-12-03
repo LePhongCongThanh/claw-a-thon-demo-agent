@@ -1,9 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="220" height="300" viewBox="0 0 220 300"><circle cx="166" cy="98" r="34" fill="#fff3b0" opacity="0.7"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="300" viewBox="0 0 220 300"><style>.keep-stroke *{vector-effect:non-scaling-stroke}</style><g class="keep-stroke" transform="translate(166 132) scale(0.55) translate(-166 -132)">
+<circle cx="166" cy="98" r="34" fill="#fff3b0" opacity="0.7"/>
 <line x1="140.0" y1="83.0" x2="131.4" y2="78.0" stroke="#f2c14e" stroke-width="3.5" stroke-linecap="round"/>
 <line x1="158.2" y1="69.0" x2="155.6" y2="59.4" stroke="#f2c14e" stroke-width="3.5" stroke-linecap="round"/>
 <line x1="181.0" y1="72.0" x2="186.0" y2="63.4" stroke="#f2c14e" stroke-width="3.5" stroke-linecap="round"/>
 <line x1="195.0" y1="90.2" x2="204.6" y2="87.6" stroke="#f2c14e" stroke-width="3.5" stroke-linecap="round"/>
 <line x1="192.0" y1="113.0" x2="200.6" y2="118.0" stroke="#f2c14e" stroke-width="3.5" stroke-linecap="round"/>
+</g>
 <ellipse cx="96" cy="268" rx="12" ry="5" fill="#2b2b2b"/><ellipse cx="124" cy="268" rx="12" ry="5" fill="#2b2b2b"/>
 <path d="M70 140 Q64 236 72 260 Q76 266 86 266 H134 Q144 266 148 260 Q156 236 150 140 Q110 126 70 140 Z" fill="#3a3f4b" stroke="#2b2b2b" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" />
 <path d="M92 140 L110 186 L128 140 Q110 134 92 140 Z" fill="#fbfaf4" stroke="#2b2b2b" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5"/>
@@ -15,11 +17,13 @@
 <path d="M110 214 Q96 224 82 216" fill="none" stroke="#f2c14e" stroke-width="2.5"/>
 <path d="M140 190 Q160 176 164 150" fill="none" stroke="#2b2b2b" stroke-width="16" stroke-linecap="round"/>
 <path d="M140 190 Q160 176 164 150" fill="none" stroke="#3a3f4b" stroke-width="10" stroke-linecap="round"/>
+<g class="keep-stroke prop" data-prop="bong-den" transform="translate(166 132) scale(0.55) translate(-166 -132)">
 <rect x="158" y="118" width="16" height="14" rx="2" fill="#c9ced4" stroke="#2b2b2b" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/>
 <path d="M159 122 H173 M159 127 H173" stroke="#8a8f9a" stroke-width="1.6"/>
 <path d="M160 118 Q146 104 150 88 Q156 70 166 70 Q176 70 182 88 Q186 104 172 118 Z" fill="#fffbe0" stroke="#2b2b2b" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/>
 <path d="M162 116 V104 L158 96 L163 92 L166 98 L169 92 L174 96 L170 104 V116" fill="none" stroke="#e27a24" stroke-width="2.2" stroke-linejoin="round"/>
 <ellipse cx="157" cy="86" rx="3" ry="6" fill="#ffffff" transform="rotate(20 157 86)"/>
+</g>
 <circle cx="165" cy="140" r="8" fill="#fde6d4" stroke="#2b2b2b" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/>
 <ellipse cx="73" cy="106" rx="6" ry="9" fill="#fde6d4" stroke="#2b2b2b" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/>
 <ellipse cx="147" cy="106" rx="6" ry="9" fill="#fde6d4" stroke="#2b2b2b" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/>
